@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sales & Brand Leadership — Outdoor Industry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f1ece2;
+    --paper-deep: #e8e1d2;
+    --ink: #1a1a17;
+    --ink-soft: #3a382f;
+    --ink-mute: #6b6655;
+    --rule: #c8c1ae;
+    --accent: #c8421e;     /* expedition red */
+    --accent-deep: #8c2a10;
+    --moss: #3d4a32;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* paper grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  .container { max-width: 1320px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 2; }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    border-bottom: 1px solid var(--ink);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 100;
+  }
+  .topbar-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    gap: 24px;
+  }
+  .topbar-inner .left { display: flex; align-items: baseline; gap: 16px; }
+  .topbar-inner .name {
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 22px;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .topbar-inner .name-meta { color: var(--ink-mute); font-size: 10px; }
+  .topbar-inner .center { display: flex; gap: 32px; justify-content: center; }
+  .topbar-inner .right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+  }
+  .topbar-inner a { color: var(--ink); text-decoration: none; transition: color .2s; }
+  .topbar-inner a:hover { color: var(--accent); }
+
+  /* hamburger button */
+  .menu-toggle {
+    background: none;
+    border: 1px solid var(--ink);
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    transition: background .2s, border-color .2s;
+    position: relative;
+    z-index: 200;
+  }
+  .menu-toggle:hover { background: var(--ink); }
+  .menu-toggle:hover span { background: var(--paper); }
+  .menu-toggle span {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    background: var(--ink);
+    transition: transform .35s ease, opacity .25s ease, background .2s;
+  }
+  body.menu-open .menu-toggle span { background: var(--paper); }
+  body.menu-open .menu-toggle { background: transparent; border-color: var(--paper); }
+  body.menu-open .menu-toggle span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  body.menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+  body.menu-open .menu-toggle span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* full-screen menu overlay */
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--ink);
+    color: var(--paper);
+    z-index: 150;
+    transform: translateY(-100%);
+    transition: transform .55s cubic-bezier(.7,0,.2,1);
+    display: flex;
+    flex-direction: column;
+    padding: 100px 0 40px;
+    overflow-y: auto;
+  }
+  body.menu-open .menu-overlay { transform: translateY(0); }
+  .menu-overlay .container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .menu-overlay nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 40px 0;
+  }
+  .menu-overlay nav a {
+    font-family: 'Newsreader', serif;
+    font-weight: 400;
+    font-size: clamp(48px, 9vw, 120px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--paper);
+    text-decoration: none;
+    padding: 14px 0;
+    border-bottom: 1px solid #3a382f;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    transition: color .25s, padding-left .35s;
+  }
+  .menu-overlay nav a .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: #6b6655;
+    font-weight: 400;
+  }
+  .menu-overlay nav a:hover {
+    color: #e8a26b;
+    padding-left: 24px;
+  }
+  .menu-overlay nav a:hover .num { color: var(--accent); }
+  .menu-overlay nav a em { font-style: italic; font-weight: 300; }
+
+  .menu-overlay .menu-foot {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #6b6655;
+    padding-top: 20px;
+    border-top: 1px solid #3a382f;
+  }
+
+  /* ===== MASTHEAD ===== */
+  .masthead {
+    padding: 32px 0 0;
+    border-bottom: 3px double var(--ink);
+  }
+  .masthead-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 24px;
+  }
+  .masthead h1 {
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: clamp(72px, 13vw, 200px);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    font-variation-settings: "opsz" 72;
+    margin-bottom: 12px;
+  }
+  .masthead h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent-deep);
+  }
+  .masthead-tag {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 18px 0 22px;
+    border-top: 1px solid var(--ink);
+    margin-top: 18px;
+  }
+  .masthead-tag .lede {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    max-width: 540px;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+  .masthead-tag .issue {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: right;
+  }
+  .masthead-tag .issue strong { display: block; font-size: 28px; margin-top: 4px; color: var(--accent); }
+
+  /* ===== HERO IMAGE/CARD ===== */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--ink);
+  }
+  .hero-image {
+    background: linear-gradient(135deg, #2a3a28 0%, #1a2418 100%);
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+    border-right: 1px solid var(--ink);
+  }
+  /* mountainscape SVG */
+  .hero-image svg { width: 100%; height: 100%; display: block; }
+
+  .hero-meta {
+    padding: 48px 40px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--paper-deep);
+  }
+  .hero-meta .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-meta dl { display: grid; grid-template-columns: 110px 1fr; gap: 14px 20px; }
+  .hero-meta dt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding-top: 4px;
+  }
+  .hero-meta dd {
+    font-family: 'Newsreader', serif;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .hero-meta dd strong { font-weight: 500; }
+  .hero-meta .signoff {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-mute);
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .section { padding: 80px 0; border-bottom: 1px solid var(--ink); }
+  .section-head {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    margin-bottom: 56px;
+    align-items: end;
+  }
+  .section-head .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-top: 2px solid var(--accent);
+    padding-top: 8px;
+  }
+  .section-head h2 {
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: clamp(40px, 5.5vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+    font-variation-settings: "opsz" 72;
+  }
+  .section-head h2 em { font-style: italic; font-weight: 400; color: var(--accent-deep); }
+
+  /* ===== ABOUT / DOSSIER ===== */
+  .dossier {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+    gap: 40px;
+  }
+  .dossier .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .dossier .body p {
+    font-family: 'Newsreader', serif;
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+    font-weight: 300;
+  }
+  .dossier .body p:first-child::first-letter {
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: 78px;
+    float: left;
+    line-height: 0.85;
+    padding: 6px 12px 0 0;
+    color: var(--accent);
+  }
+  .dossier .stats {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    border-left: 1px solid var(--rule);
+    padding-left: 32px;
+  }
+  .stat .num {
+    font-family: 'Newsreader', serif;
+    font-size: 64px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    font-variation-settings: "opsz" 72;
+  }
+  .stat .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ===== EXPERIENCE / FIELD LOG ===== */
+  .timeline { position: relative; }
+  .role {
+    display: grid;
+    grid-template-columns: 200px 1fr 1.2fr 240px;
+    gap: 40px;
+    padding: 40px 0;
+    border-top: 1px solid var(--rule);
+    align-items: start;
+    position: relative;
+    transition: background .25s;
+  }
+  .role:last-child { border-bottom: 1px solid var(--rule); }
+  .role:hover { background: rgba(200, 66, 30, 0.03); }
+  .role .when {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    line-height: 1.6;
+  }
+  .role .when .span {
+    display: block;
+    color: var(--ink);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .role .title-block .company {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .role .title-block .role-name {
+    font-family: 'Newsreader', serif;
+    font-size: 38px;
+    line-height: 1.08;
+    letter-spacing: -0.018em;
+    font-weight: 500;
+  }
+  .role .title-block .location {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 14px;
+    color: var(--ink-mute);
+    margin-top: 8px;
+  }
+  .role .desc {
+    font-family: 'Newsreader', serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    font-weight: 300;
+  }
+  .role .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: flex-start;
+    justify-content: flex-end;
+  }
+  .role .tags span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* current marker */
+  .role.current::before {
+    content: '●';
+    position: absolute;
+    left: -18px;
+    top: 48px;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  /* ===== SKILLS ===== */
+  .skills-wrap {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  .skill {
+    padding: 28px 24px;
+    border-bottom: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    transition: background .25s, color .25s;
+    cursor: default;
+    position: relative;
+  }
+  .skill:hover { background: var(--ink); color: var(--paper); }
+  .skill:hover .skill-name { color: var(--paper); }
+  .skill:hover .skill-meta { color: var(--paper-deep); }
+  .skill:hover .skill-num { color: var(--accent); }
+  .skill .skill-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+    margin-bottom: 14px;
+  }
+  .skill .skill-name {
+    font-family: 'Newsreader', serif;
+    font-size: 26px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+  .skill .skill-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    display: flex;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px dashed currentColor;
+    opacity: 0.85;
+  }
+  .skill .skill-meta strong { color: var(--accent); font-weight: 500; }
+
+  /* ===== BRANDS / PROVENANCE ===== */
+  .brands {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+  }
+  .brand-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--ink);
+  }
+  .brand {
+    padding: 28px 20px;
+    border-bottom: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    text-align: center;
+    transition: background .25s;
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .brand:nth-child(5n) { border-right: none; }
+  .brand:hover { background: var(--paper-deep); }
+  .brand .brand-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-mute);
+    text-align: left;
+  }
+  .brand .brand-name {
+    font-family: 'Newsreader', serif;
+    font-size: 22px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+  }
+  .brand .brand-cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* ===== EDUCATION ===== */
+  .edu {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+  }
+  .edu-card {
+    border-top: 1px solid var(--ink);
+    padding-top: 32px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+  }
+  .edu-card .school {
+    font-family: 'Newsreader', serif;
+    font-size: 64px;
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+    font-weight: 500;
+  }
+  .edu-card .school em { font-style: italic; color: var(--accent-deep); font-weight: 400; }
+  .edu-card .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    text-align: right;
+  }
+
+  /* ===== FIELD NOTES ===== */
+  .notes-intro {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+  .notes-intro .body {
+    font-family: 'Newsreader', serif;
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    font-weight: 300;
+    max-width: 720px;
+  }
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 28px;
+  }
+  .note-card {
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    padding: 16px 16px 22px;
+    position: relative;
+    transition: transform .35s ease, box-shadow .35s ease;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+  }
+  .note-card:hover {
+    transform: translateY(-4px) rotate(-0.4deg);
+    box-shadow: 0 18px 32px -16px rgba(26,26,23,0.25);
+  }
+  .note-card .photo {
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    margin-bottom: 16px;
+    position: relative;
+    background: #d6cfbe;
+  }
+  .note-card .photo svg { width: 100%; height: 100%; display: block; }
+  .note-card .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='gn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23gn)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .note-card .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .note-card .caption {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+  .note-card .caption strong {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* asymmetric grid spans — feels like a magazine spread */
+  .note-card.span-5 { grid-column: span 5; }
+  .note-card.span-4 { grid-column: span 4; }
+  .note-card.span-3 { grid-column: span 3; }
+  .note-card.span-7 { grid-column: span 7; }
+  .note-card.span-6 { grid-column: span 6; }
+  .note-card.wide .photo { aspect-ratio: 16/10; }
+
+  /* small offset rotation for that scrapbook feel */
+  .note-card:nth-child(odd) { transform: rotate(-0.3deg); }
+  .note-card:nth-child(even) { transform: rotate(0.4deg); }
+  .note-card:nth-child(odd):hover { transform: translateY(-4px) rotate(-0.6deg); }
+  .note-card:nth-child(even):hover { transform: translateY(-4px) rotate(0.7deg); }
+
+  /* ===== CONTACT / COLOPHON ===== */
+  .contact {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 100px 0 40px;
+    position: relative;
+  }
+  .contact .container { max-width: 1320px; }
+  .contact-pull {
+    font-family: 'Newsreader', serif;
+    font-size: clamp(40px, 6vw, 86px);
+    line-height: 1.08;
+    letter-spacing: -0.022em;
+    font-weight: 400;
+    margin-bottom: 80px;
+    max-width: 1100px;
+  }
+  .contact-pull em { font-style: italic; color: #e8a26b; font-weight: 300; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    padding-top: 40px;
+    border-top: 1px solid #3a382f;
+  }
+  .contact-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8a8470;
+    margin-bottom: 18px;
+  }
+  .contact-col a, .contact-col p {
+    font-family: 'Newsreader', serif;
+    font-size: 19px;
+    line-height: 1.4;
+    color: var(--paper);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 6px;
+    transition: color .2s;
+  }
+  .contact-col a:hover { color: #e8a26b; }
+
+  .colophon {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid #3a382f;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #6b6655;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .container { padding: 0 24px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-image { border-right: none; border-bottom: 1px solid var(--ink); aspect-ratio: 16/10; }
+    .hero-meta { padding: 32px 24px; }
+    .section { padding: 56px 0; }
+    .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 36px; }
+    .dossier { grid-template-columns: 1fr; }
+    .dossier .stats { border-left: none; border-top: 1px solid var(--rule); padding-left: 0; padding-top: 28px; flex-direction: row; gap: 32px; flex-wrap: wrap; }
+    .stat .num { font-size: 48px; }
+    .role { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
+    .role .tags { justify-content: flex-start; }
+    .role .title-block .role-name { font-size: 30px; }
+    .skills-wrap, .brands, .edu, .notes-intro { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .brand-list { grid-template-columns: 1fr 1fr; }
+    .brand:nth-child(5n) { border-right: 1px solid var(--rule); }
+    .brand:nth-child(2n) { border-right: none; }
+    .edu-card { grid-template-columns: 1fr; gap: 16px; }
+    .edu-card .school { font-size: 42px; }
+    .edu-card .meta { text-align: left; }
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+    .topbar-inner { grid-template-columns: 1fr auto; }
+    .topbar-inner .center { display: none; }
+    .topbar-inner .name { font-size: 18px; }
+    .topbar-inner .name-meta { display: none; }
+    .notes-grid { grid-template-columns: repeat(6, 1fr); gap: 18px; }
+    .note-card.span-5, .note-card.span-4, .note-card.span-3 { grid-column: span 3; }
+    .note-card.span-7, .note-card.span-6 { grid-column: span 6; }
+  }
+
+  @media (max-width: 540px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .brand-list { grid-template-columns: 1fr; }
+    .brand { aspect-ratio: 2/1; }
+    .brand:nth-child(2n) { border-right: 1px solid var(--rule); }
+    .contact-grid { grid-template-columns: 1fr; }
+    .notes-grid { grid-template-columns: 1fr; }
+    .note-card.span-5, .note-card.span-4, .note-card.span-3,
+    .note-card.span-7, .note-card.span-6 { grid-column: span 1; }
+  }
+
+  /* fade-in */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="left">
+      <span class="name">Brandon Carlile</span>
+      <span class="name-meta">— Sales &amp; Brand</span>
+    </div>
+    <nav class="center">
+      <a href="#dossier">About</a>
+      <a href="#field-log">Field Log</a>
+      <a href="#field-notes">Field Notes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="right">
+      <span style="display:none;" class="loc-stamp">Santa Cruz, CA · 36.97°N</span>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FULL-SCREEN MENU OVERLAY -->
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <div class="container">
+    <nav>
+      <a href="#top" data-menu-link><span><em>Home</em></span><span class="num">№ 01</span></a>
+      <a href="#dossier" data-menu-link><span>About</span><span class="num">№ 02</span></a>
+      <a href="#field-log" data-menu-link><span><em>Field</em> Log</span><span class="num">№ 03</span></a>
+      <a href="#field-notes" data-menu-link><span>Field Notes</span><span class="num">№ 04</span></a>
+      <a href="#contact" data-menu-link><span><em>Contact</em></span><span class="num">№ 05</span></a>
+    </nav>
+    <div class="menu-foot">
+      <span>Brandon Carlile · MMXXVI</span>
+      <span>Santa Cruz · 36.97° N</span>
+    </div>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<header class="masthead" id="top">
+  <div class="container">
+    <div class="masthead-meta">
+      <span>Vol. I — A Portfolio of Brandon Carlile</span>
+      <span>Established MMXV</span>
+      <span>Outdoor / Lifestyle / Premium</span>
+    </div>
+
+    <h1>Sales,<br/>brand, &amp; the<br/><em>great outside.</em></h1>
+
+    <div class="masthead-tag">
+      <p class="lede">A decade building distribution and brand for the outdoor industry — from Patagonian flagships to specialty floors in Santa Cruz.</p>
+      <div class="issue">
+        Issue
+        <strong>№ 01</strong>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO PANEL -->
+<section class="hero-grid">
+  <div class="hero-image">
+    <!-- mountain illustration -->
+    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#3d4a32"/>
+          <stop offset="60%" stop-color="#1f2a1c"/>
+          <stop offset="100%" stop-color="#11160e"/>
+        </linearGradient>
+        <linearGradient id="m1" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#4a5b3d"/>
+          <stop offset="100%" stop-color="#222b1c"/>
+        </linearGradient>
+        <linearGradient id="m2" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#2d3a25"/>
+          <stop offset="100%" stop-color="#161c12"/>
+        </linearGradient>
+        <linearGradient id="m3" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#1a2214"/>
+          <stop offset="100%" stop-color="#0a0d08"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="600" fill="url(#sky)"/>
+      <!-- sun -->
+      <circle cx="580" cy="180" r="58" fill="#e8a26b" opacity="0.85"/>
+      <circle cx="580" cy="180" r="90" fill="#e8a26b" opacity="0.12"/>
+
+      <!-- back ridge -->
+      <path d="M0,420 L80,340 L160,380 L240,300 L340,360 L440,260 L540,340 L640,280 L740,360 L800,320 L800,600 L0,600 Z" fill="url(#m1)"/>
+      <!-- mid ridge -->
+      <path d="M0,470 L100,400 L200,450 L320,360 L420,420 L520,350 L640,420 L760,380 L800,420 L800,600 L0,600 Z" fill="url(#m2)"/>
+      <!-- front ridge -->
+      <path d="M0,520 L120,470 L240,510 L360,440 L480,500 L600,460 L720,510 L800,480 L800,600 L0,600 Z" fill="url(#m3)"/>
+
+      <!-- snow caps -->
+      <path d="M240,300 L260,320 L280,310 L300,330 L240,330 Z" fill="#e8e1d2" opacity="0.9"/>
+      <path d="M440,260 L465,290 L490,278 L460,300 L430,295 Z" fill="#e8e1d2" opacity="0.9"/>
+
+      <!-- crosshair compass -->
+      <g transform="translate(80, 80)" stroke="#e8e1d2" stroke-width="1" fill="none" opacity="0.55">
+        <circle cx="0" cy="0" r="34"/>
+        <circle cx="0" cy="0" r="24"/>
+        <line x1="-44" y1="0" x2="44" y2="0"/>
+        <line x1="0" y1="-44" x2="0" y2="44"/>
+        <text x="0" y="-50" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#e8e1d2" stroke="none">N</text>
+      </g>
+
+      <!-- coordinate text -->
+      <text x="40" y="560" font-family="JetBrains Mono" font-size="10" fill="#e8e1d2" opacity="0.7" letter-spacing="2">36.9741° N · 122.0308° W</text>
+      <text x="760" y="560" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#e8e1d2" opacity="0.7" letter-spacing="2">PLATE I</text>
+    </svg>
+  </div>
+  <div class="hero-meta">
+    <div>
+      <div class="kicker">Plate I · The Practitioner</div>
+      <dl>
+        <dt>Discipline</dt><dd><strong>Sales & Brand Leadership</strong></dd>
+        <dt>Sector</dt><dd>Outdoor, Lifestyle, Premium Goods</dd>
+        <dt>Tenure</dt><dd>10+ Years</dd>
+        <dt>Geography</dt><dd>U.S. & Latin America</dd>
+        <dt>Currently</dt><dd><strong style="color:var(--accent);">U.S. Sales Manager, Db Journey</strong></dd>
+        <dt>Concurrently</dt><dd>Brand Manager, Sunski · Sales Manager, Waypoint Outdoor</dd>
+      </dl>
+    </div>
+    <div class="signoff">— Filed from the Pacific coast of California.</div>
+  </div>
+</section>
+
+<!-- DOSSIER / ABOUT -->
+<section class="section reveal" id="dossier">
+  <div class="container">
+    <div class="section-head">
+      <div class="num">§ 01 — Dossier</div>
+      <h2>The work, in <em>brief.</em></h2>
+    </div>
+    <div class="dossier">
+      <div class="label">A short note<br/>by way of<br/>introduction.</div>
+      <div class="body">
+        <p>For the last decade I've worked at the intersection of brand and distribution for some of the most considered companies in the outdoor industry — building wholesale channels, launching products into specialty retail, and shaping how those products are perceived on the shelf and in the wild.</p>
+        <p>From running Arc'teryx's commercial strategy across Latin America to managing brand for Sunski and territory sales for BioLite, the through-line is the same: gear that lasts, told well, sold honestly.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">10+</div><span class="label">Years in industry</span></div>
+        <div class="stat"><div class="num">06</div><span class="label">Brands shaped</span></div>
+        <div class="stat"><div class="num">12</div><span class="label">Endorsed skills</span></div>
+        <div class="stat"><div class="num">02</div><span class="label">Continents covered</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIELD LOG / EXPERIENCE -->
+<section class="section reveal" id="field-log">
+  <div class="container">
+    <div class="section-head">
+      <div class="num">§ 02 — Field Log</div>
+      <h2>A decade in the <em>field.</em></h2>
+    </div>
+
+    <div class="timeline">
+
+      <article class="role current">
+        <div class="when">Present<span class="span">2025 — ·  1 yr 2 mo</span></div>
+        <div class="title-block">
+          <div class="company">Db Journey</div>
+          <div class="role-name">U.S. Sales Manager</div>
+          <div class="location">Full-time · Remote</div>
+        </div>
+        <div class="desc">Building U.S. wholesale distribution for the Scandinavian travel-gear maker — translating a design-led European brand into specialty channels stateside.</div>
+        <div class="tags"><span>Wholesale</span><span>Travel Gear</span><span>Specialty Retail</span></div>
+      </article>
+
+      <article class="role current">
+        <div class="when">Present<span class="span">2019 — ·  7 yr 1 mo</span></div>
+        <div class="title-block">
+          <div class="company">Sunski</div>
+          <div class="role-name">Brand Manager</div>
+          <div class="location">Santa Cruz, CA</div>
+        </div>
+        <div class="desc">Steward of brand identity, marketing strategy, and product storytelling for the Bay Area sunglasses maker. Operating across DTC and specialty wholesale.</div>
+        <div class="tags"><span>Brand Strategy</span><span>Marketing</span><span>DTC</span></div>
+      </article>
+
+      <article class="role current">
+        <div class="when">Present<span class="span">2019 — ·  7 yr 2 mo</span></div>
+        <div class="title-block">
+          <div class="company">Waypoint Outdoor</div>
+          <div class="role-name">Sales Manager</div>
+          <div class="location">Multi-line rep agency · West Coast</div>
+        </div>
+        <div class="desc">Representing a curated portfolio of outdoor brands into specialty accounts — from Sierra to Cascadia — managing forecasting, merchandising, and field sell-through.</div>
+        <div class="tags"><span>Forecasting</span><span>Merchandising</span><span>Account Management</span></div>
+      </article>
+
+      <article class="role">
+        <div class="when">2019 — 25<span class="span">6 yr 7 mo</span></div>
+        <div class="title-block">
+          <div class="company">BioLite</div>
+          <div class="role-name">Territory Sales Manager</div>
+          <div class="location">United States</div>
+        </div>
+        <div class="desc">Owned a multi-state territory for the off-grid energy and cookware brand — opening new doors, training reps, and growing key specialty and outdoor accounts.</div>
+        <div class="tags"><span>Territory Growth</span><span>New Accounts</span><span>Sales Training</span></div>
+      </article>
+
+      <article class="role">
+        <div class="when">2015 — 19<span class="span">3 yr 5 mo</span></div>
+        <div class="title-block">
+          <div class="company">Arc'teryx Equipment</div>
+          <div class="role-name">Latin America Commercial Manager</div>
+          <div class="location">Mexico City Metropolitan Area</div>
+        </div>
+        <div class="desc">Commercial lead for the technical alpine brand across Latin America. Built distributor relationships, launched flagship doors, and stewarded brand standards in a region of fast growth.</div>
+        <div class="tags"><span>International</span><span>Distributor Mgmt</span><span>Premium Alpine</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES / SKILLS -->
+<section class="section reveal" id="capabilities">
+  <div class="container">
+    <div class="section-head">
+      <div class="num">§ 03 — Capabilities</div>
+      <h2>Twelve disciplines, <em>endorsed in the field.</em></h2>
+    </div>
+    <div class="skills-wrap">
+      <div class="label" style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);">Each skill peer-vouched by colleagues, distributors, and partners.</div>
+      <div class="skills-grid">
+        <div class="skill"><div class="skill-num">01</div><div class="skill-name">Marketing Strategy</div><div class="skill-meta"><span>Endorsements</span><strong>07</strong></div></div>
+        <div class="skill"><div class="skill-num">02</div><div class="skill-name">Brand Management</div><div class="skill-meta"><span>Endorsements</span><strong>06</strong></div></div>
+        <div class="skill"><div class="skill-num">03</div><div class="skill-name">Sales Management</div><div class="skill-meta"><span>Endorsements</span><strong>—</strong></div></div>
+        <div class="skill"><div class="skill-num">04</div><div class="skill-name">Product Development</div><div class="skill-meta"><span>Endorsements</span><strong>05</strong></div></div>
+        <div class="skill"><div class="skill-num">05</div><div class="skill-name">Sales</div><div class="skill-meta"><span>Endorsements</span><strong>03</strong></div></div>
+        <div class="skill"><div class="skill-num">06</div><div class="skill-name">Social Media</div><div class="skill-meta"><span>Endorsements</span><strong>03</strong></div></div>
+        <div class="skill"><div class="skill-num">07</div><div class="skill-name">Marketing</div><div class="skill-meta"><span>Endorsements</span><strong>02</strong></div></div>
+        <div class="skill"><div class="skill-num">08</div><div class="skill-name">Retail</div><div class="skill-meta"><span>Endorsements</span><strong>—</strong></div></div>
+        <div class="skill"><div class="skill-num">09</div><div class="skill-name">Forecasting</div><div class="skill-meta"><span>Endorsements</span><strong>—</strong></div></div>
+        <div class="skill"><div class="skill-num">10</div><div class="skill-name">Merchandising</div><div class="skill-meta"><span>Endorsements</span><strong>01</strong></div></div>
+        <div class="skill"><div class="skill-num">11</div><div class="skill-name">Inventory Management</div><div class="skill-meta"><span>Endorsements</span><strong>—</strong></div></div>
+        <div class="skill"><div class="skill-num">12</div><div class="skill-name">Social Media Marketing</div><div class="skill-meta"><span>Endorsements</span><strong>—</strong></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS / PROVENANCE -->
+<section class="section reveal" id="provenance">
+  <div class="container">
+    <div class="section-head">
+      <div class="num">§ 04 — Provenance</div>
+      <h2>The brands <em>I've kept company with.</em></h2>
+    </div>
+    <div class="brands">
+      <div class="label" style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);">A short list of the makers I've represented, sold, or shaped — past and present.</div>
+      <div class="brand-list">
+        <div class="brand"><div class="brand-num">№ 01</div><div class="brand-name">Db&nbsp;Journey</div><div class="brand-cat">Travel Gear · Present</div></div>
+        <div class="brand"><div class="brand-num">№ 02</div><div class="brand-name">Sunski</div><div class="brand-cat">Eyewear · Present</div></div>
+        <div class="brand"><div class="brand-num">№ 03</div><div class="brand-name">Waypoint<br/>Outdoor</div><div class="brand-cat">Rep Agency · Present</div></div>
+        <div class="brand"><div class="brand-num">№ 04</div><div class="brand-name">BioLite</div><div class="brand-cat">Off-grid Energy</div></div>
+        <div class="brand"><div class="brand-num">№ 05</div><div class="brand-name">Arc'teryx</div><div class="brand-cat">Alpine · Premium</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIELD NOTES -->
+<section class="section reveal" id="field-notes">
+  <div class="container">
+    <div class="section-head">
+      <div class="num">§ 05 — Field Notes</div>
+      <h2>Lived, not just <em>sold.</em></h2>
+    </div>
+
+    <div class="notes-intro">
+      <div class="label" style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);">A working portfolio. Replace with your own.</div>
+      <div class="body">A short visual journal — surf checks at sunrise, shop floors at trade shows, alpine starts, miles on the bike. The brands I work with are the ones I'd reach for anyway. The photographs below are placeholders; swap them with your own.</div>
+    </div>
+
+    <div class="notes-grid">
+
+      <!-- 1: Surf at sunrise -->
+      <article class="note-card span-5">
+        <div class="photo">
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="sky1" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#e8a26b"/>
+                <stop offset="50%" stop-color="#c8421e"/>
+                <stop offset="100%" stop-color="#5a2a1c"/>
+              </linearGradient>
+              <linearGradient id="sea1" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#3a3530"/>
+                <stop offset="100%" stop-color="#1a1815"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="320" fill="url(#sky1)"/>
+            <rect y="320" width="400" height="180" fill="url(#sea1)"/>
+            <circle cx="280" cy="200" r="34" fill="#fae8d0" opacity="0.95"/>
+            <!-- horizon glow -->
+            <ellipse cx="280" cy="320" rx="200" ry="12" fill="#fae8d0" opacity="0.4"/>
+            <!-- waves -->
+            <path d="M0,360 Q100,350 200,360 T400,360 L400,380 L0,380 Z" fill="#2a2622" opacity="0.7"/>
+            <path d="M0,400 Q120,388 240,400 T400,398 L400,420 L0,420 Z" fill="#252220" opacity="0.7"/>
+            <!-- surfer silhouette -->
+            <g transform="translate(175, 340)">
+              <ellipse cx="0" cy="20" rx="22" ry="3" fill="#0d0c0a"/>
+              <rect x="-1" y="-12" width="2" height="14" fill="#0d0c0a"/>
+              <circle cx="0" cy="-15" r="3" fill="#0d0c0a"/>
+            </g>
+          </svg>
+        </div>
+        <div class="num"><span>№ 01</span><span>Pleasure Point</span></div>
+        <div class="caption"><strong>Dawn patrol.</strong>The Pacific does its best work before email opens.</div>
+      </article>
+
+      <!-- 2: Climbing -->
+      <article class="note-card span-4">
+        <div class="photo">
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="rock" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stop-color="#9a7858"/>
+                <stop offset="50%" stop-color="#7a5a3e"/>
+                <stop offset="100%" stop-color="#4a3624"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="500" fill="#dcd4c0"/>
+            <!-- granite face -->
+            <polygon points="0,0 400,0 400,500 0,500" fill="url(#rock)"/>
+            <!-- crack lines -->
+            <path d="M180,0 Q200,150 170,300 Q140,420 160,500" stroke="#2a1d10" stroke-width="2.5" fill="none" opacity="0.6"/>
+            <path d="M120,40 Q100,120 130,200" stroke="#2a1d10" stroke-width="1.5" fill="none" opacity="0.4"/>
+            <path d="M280,80 Q260,180 290,280 Q310,360 280,440" stroke="#2a1d10" stroke-width="1.8" fill="none" opacity="0.4"/>
+            <!-- texture dots -->
+            <g fill="#2a1d10" opacity="0.18">
+              <circle cx="60" cy="80" r="2"/><circle cx="240" cy="60" r="2.5"/>
+              <circle cx="340" cy="180" r="2"/><circle cx="80" cy="260" r="2"/>
+              <circle cx="200" cy="350" r="2.5"/><circle cx="320" cy="420" r="2"/>
+              <circle cx="40" cy="380" r="2"/><circle cx="350" cy="320" r="1.8"/>
+            </g>
+            <!-- climber -->
+            <g transform="translate(170, 240)">
+              <rect x="-4" y="0" width="8" height="22" fill="#c8421e" rx="1"/>
+              <rect x="-5" y="20" width="10" height="14" fill="#1a1a17" rx="1"/>
+              <circle cx="0" cy="-4" r="5" fill="#1a1a17"/>
+              <line x1="0" y1="6" x2="-12" y2="-2" stroke="#1a1a17" stroke-width="2.5"/>
+              <line x1="0" y1="8" x2="14" y2="14" stroke="#1a1a17" stroke-width="2.5"/>
+              <line x1="-3" y1="32" x2="-10" y2="48" stroke="#1a1a17" stroke-width="2.5"/>
+              <line x1="3" y1="32" x2="10" y2="46" stroke="#1a1a17" stroke-width="2.5"/>
+              <!-- rope -->
+              <path d="M0,8 Q-20,80 -10,160" stroke="#c8421e" stroke-width="1.5" fill="none" opacity="0.7"/>
+            </g>
+          </svg>
+        </div>
+        <div class="num"><span>№ 02</span><span>The Buttermilks</span></div>
+        <div class="caption"><strong>Granite above 8,000 ft.</strong>You don't sell what you can't stand on.</div>
+      </article>
+
+      <!-- 3: Trade show booth -->
+      <article class="note-card span-3">
+        <div class="photo">
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="500" fill="#1f1d1a"/>
+            <!-- hanging lights -->
+            <line x1="80" y1="0" x2="80" y2="60" stroke="#3a382f" stroke-width="1"/>
+            <circle cx="80" cy="65" r="6" fill="#fae8d0" opacity="0.95"/>
+            <circle cx="80" cy="65" r="20" fill="#fae8d0" opacity="0.15"/>
+            <line x1="200" y1="0" x2="200" y2="40" stroke="#3a382f" stroke-width="1"/>
+            <circle cx="200" cy="45" r="6" fill="#fae8d0" opacity="0.95"/>
+            <circle cx="200" cy="45" r="22" fill="#fae8d0" opacity="0.18"/>
+            <line x1="320" y1="0" x2="320" y2="60" stroke="#3a382f" stroke-width="1"/>
+            <circle cx="320" cy="65" r="6" fill="#fae8d0" opacity="0.95"/>
+            <circle cx="320" cy="65" r="20" fill="#fae8d0" opacity="0.15"/>
+            <!-- product shelves -->
+            <rect x="50" y="180" width="300" height="6" fill="#5a4a38"/>
+            <rect x="50" y="280" width="300" height="6" fill="#5a4a38"/>
+            <rect x="50" y="380" width="300" height="6" fill="#5a4a38"/>
+            <!-- products -->
+            <rect x="80" y="140" width="40" height="40" fill="#c8421e" rx="2"/>
+            <rect x="140" y="150" width="34" height="30" fill="#3d4a32" rx="2"/>
+            <rect x="200" y="135" width="42" height="45" fill="#e8a26b" rx="2"/>
+            <rect x="260" y="148" width="38" height="32" fill="#8a7050" rx="2"/>
+            <rect x="80" y="240" width="36" height="40" fill="#5a4a38" rx="2"/>
+            <rect x="140" y="245" width="42" height="35" fill="#c8421e" rx="2"/>
+            <rect x="210" y="238" width="36" height="42" fill="#3d4a32" rx="2"/>
+            <rect x="270" y="248" width="40" height="32" fill="#dcd4c0" rx="2"/>
+            <!-- floor reflection -->
+            <rect y="430" width="400" height="70" fill="#0d0c0a"/>
+          </svg>
+        </div>
+        <div class="num"><span>№ 03</span><span>OR Show</span></div>
+        <div class="caption"><strong>Booth, 06:30.</strong>Before the doors open.</div>
+      </article>
+
+      <!-- 4: Mountain bike -->
+      <article class="note-card span-7 wide">
+        <div class="photo">
+          <svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="forest" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#dcd4c0"/>
+                <stop offset="100%" stop-color="#a89878"/>
+              </linearGradient>
+            </defs>
+            <rect width="700" height="440" fill="url(#forest)"/>
+            <!-- distant trees -->
+            <g opacity="0.5">
+              <polygon points="40,260 70,180 100,260" fill="#3d4a32"/>
+              <polygon points="90,270 130,170 170,270" fill="#3d4a32"/>
+              <polygon points="160,260 200,160 240,260" fill="#3d4a32"/>
+              <polygon points="220,270 270,150 320,270" fill="#3d4a32"/>
+              <polygon points="380,260 430,180 480,260" fill="#3d4a32"/>
+              <polygon points="490,270 540,160 590,270" fill="#3d4a32"/>
+              <polygon points="600,260 640,180 680,260" fill="#3d4a32"/>
+            </g>
+            <!-- foreground trees -->
+            <g>
+              <rect x="58" y="200" width="6" height="80" fill="#2a1d10"/>
+              <polygon points="40,210 60,140 80,210" fill="#1f2a1c"/>
+              <polygon points="48,180 60,130 72,180" fill="#1f2a1c"/>
+              <rect x="618" y="200" width="6" height="80" fill="#2a1d10"/>
+              <polygon points="600,220 620,150 640,220" fill="#1f2a1c"/>
+            </g>
+            <!-- trail -->
+            <path d="M0,360 Q150,340 280,350 Q430,360 550,330 Q650,310 700,300 L700,440 L0,440 Z" fill="#7a5a3e"/>
+            <path d="M0,360 Q150,340 280,350 Q430,360 550,330 Q650,310 700,300" stroke="#5a4028" stroke-width="2" fill="none"/>
+            <!-- biker -->
+            <g transform="translate(340, 305)">
+              <!-- wheels -->
+              <circle cx="-22" cy="20" r="14" fill="none" stroke="#1a1a17" stroke-width="2.5"/>
+              <circle cx="22" cy="20" r="14" fill="none" stroke="#1a1a17" stroke-width="2.5"/>
+              <!-- frame -->
+              <line x1="-22" y1="20" x2="0" y2="-2" stroke="#1a1a17" stroke-width="2.5"/>
+              <line x1="22" y1="20" x2="0" y2="-2" stroke="#1a1a17" stroke-width="2.5"/>
+              <line x1="-22" y1="20" x2="22" y2="20" stroke="#1a1a17" stroke-width="2"/>
+              <line x1="0" y1="-2" x2="-8" y2="-18" stroke="#1a1a17" stroke-width="2.5"/>
+              <!-- rider -->
+              <circle cx="-10" cy="-30" r="6" fill="#c8421e"/>
+              <line x1="-8" y1="-22" x2="-2" y2="-2" stroke="#3d4a32" stroke-width="6" stroke-linecap="round"/>
+              <line x1="-2" y1="-2" x2="2" y2="20" stroke="#3d4a32" stroke-width="3"/>
+              <line x1="-8" y1="-22" x2="-12" y2="-18" stroke="#3d4a32" stroke-width="2.5"/>
+            </g>
+            <!-- dust kick -->
+            <ellipse cx="310" cy="335" rx="22" ry="4" fill="#a89878" opacity="0.6"/>
+            <ellipse cx="290" cy="340" rx="14" ry="3" fill="#a89878" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="num"><span>№ 04</span><span>Wilder Ranch</span></div>
+        <div class="caption"><strong>Lunchtime singletrack.</strong>Eight miles before the first call of the afternoon.</div>
+      </article>
+
+      <!-- 5: Camp coffee -->
+      <article class="note-card span-5">
+        <div class="photo">
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="dawn" cx="50%" cy="60%" r="80%">
+                <stop offset="0%" stop-color="#3a3025"/>
+                <stop offset="100%" stop-color="#0d0a08"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="500" fill="url(#dawn)"/>
+            <!-- ground -->
+            <ellipse cx="200" cy="500" rx="280" ry="80" fill="#1a1410"/>
+            <!-- fire glow -->
+            <ellipse cx="200" cy="380" rx="120" ry="40" fill="#c8421e" opacity="0.18"/>
+            <ellipse cx="200" cy="380" rx="60" ry="20" fill="#e8a26b" opacity="0.35"/>
+            <!-- logs -->
+            <rect x="160" y="370" width="80" height="10" fill="#3a2818" transform="rotate(-8 200 375)"/>
+            <rect x="160" y="382" width="80" height="10" fill="#2a1d10" transform="rotate(6 200 387)"/>
+            <!-- flames -->
+            <path d="M180,378 Q190,350 200,330 Q210,350 220,378 Q210,360 200,365 Q190,360 180,378 Z" fill="#c8421e"/>
+            <path d="M188,378 Q195,358 200,345 Q205,358 212,378 Q205,365 200,368 Q195,365 188,378 Z" fill="#e8a26b"/>
+            <!-- enamel mug -->
+            <g transform="translate(280, 360)">
+              <ellipse cx="0" cy="0" rx="22" ry="4" fill="#3a382f"/>
+              <path d="M-22,0 L-20,30 Q0,34 20,30 L22,0 Z" fill="#dcd4c0"/>
+              <ellipse cx="0" cy="0" rx="22" ry="4" fill="#1a1815"/>
+              <path d="M22,5 Q34,8 32,18 Q28,26 22,22" fill="none" stroke="#dcd4c0" stroke-width="3"/>
+              <!-- steam -->
+              <path d="M-8,-4 Q-12,-18 -6,-30 Q0,-42 -4,-54" stroke="#dcd4c0" stroke-width="1.5" fill="none" opacity="0.5"/>
+              <path d="M6,-4 Q10,-20 4,-32 Q-2,-44 2,-56" stroke="#dcd4c0" stroke-width="1.5" fill="none" opacity="0.4"/>
+            </g>
+            <!-- stars -->
+            <g fill="#fae8d0">
+              <circle cx="60" cy="80" r="1"/><circle cx="320" cy="60" r="1.2"/>
+              <circle cx="180" cy="110" r="0.8"/><circle cx="370" cy="140" r="1"/>
+              <circle cx="100" cy="160" r="0.9"/><circle cx="260" cy="120" r="1.1"/>
+            </g>
+          </svg>
+        </div>
+        <div class="num"><span>№ 05</span><span>Eastern Sierra</span></div>
+        <div class="caption"><strong>Camp coffee.</strong>The product testing happens here, not in a conference room.</div>
+      </article>
+
+      <!-- 6: Specialty shop -->
+      <article class="note-card span-6">
+        <div class="photo">
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+            <rect width="600" height="400" fill="#dcd4c0"/>
+            <!-- wall -->
+            <rect width="600" height="280" fill="#e8e1d2"/>
+            <!-- floor -->
+            <polygon points="0,280 600,280 600,400 0,400" fill="#a89878"/>
+            <line x1="0" y1="280" x2="600" y2="280" stroke="#7a5a3e" stroke-width="1"/>
+            <!-- pegboard / shelves -->
+            <rect x="40" y="60" width="240" height="200" fill="#9a7858" stroke="#5a4028" stroke-width="1"/>
+            <g fill="#5a4028" opacity="0.4">
+              <circle cx="60" cy="80" r="2"/><circle cx="100" cy="80" r="2"/><circle cx="140" cy="80" r="2"/><circle cx="180" cy="80" r="2"/><circle cx="220" cy="80" r="2"/><circle cx="260" cy="80" r="2"/>
+              <circle cx="60" cy="120" r="2"/><circle cx="100" cy="120" r="2"/><circle cx="140" cy="120" r="2"/><circle cx="180" cy="120" r="2"/><circle cx="220" cy="120" r="2"/><circle cx="260" cy="120" r="2"/>
+              <circle cx="60" cy="160" r="2"/><circle cx="100" cy="160" r="2"/><circle cx="140" cy="160" r="2"/><circle cx="180" cy="160" r="2"/><circle cx="220" cy="160" r="2"/><circle cx="260" cy="160" r="2"/>
+              <circle cx="60" cy="200" r="2"/><circle cx="100" cy="200" r="2"/><circle cx="140" cy="200" r="2"/><circle cx="180" cy="200" r="2"/><circle cx="220" cy="200" r="2"/><circle cx="260" cy="200" r="2"/>
+            </g>
+            <!-- hanging products -->
+            <rect x="70" y="90" width="36" height="50" fill="#c8421e" rx="2"/>
+            <rect x="120" y="90" width="36" height="50" fill="#3d4a32" rx="2"/>
+            <rect x="170" y="90" width="36" height="50" fill="#1a1a17" rx="2"/>
+            <rect x="220" y="90" width="36" height="50" fill="#e8a26b" rx="2"/>
+            <rect x="70" y="170" width="36" height="50" fill="#5a4a38" rx="2"/>
+            <rect x="120" y="170" width="36" height="50" fill="#dcd4c0" rx="2"/>
+            <rect x="170" y="170" width="36" height="50" fill="#3d4a32" rx="2"/>
+            <rect x="220" y="170" width="36" height="50" fill="#c8421e" rx="2"/>
+            <!-- mannequin -->
+            <g transform="translate(380, 100)">
+              <circle cx="0" cy="0" r="14" fill="#9a8870"/>
+              <path d="M-22,20 L-26,80 L-18,140 L18,140 L26,80 L22,20 Q0,30 -22,20 Z" fill="#3d4a32"/>
+              <rect x="-16" y="140" width="14" height="40" fill="#5a4a38"/>
+              <rect x="2" y="140" width="14" height="40" fill="#5a4a38"/>
+            </g>
+            <!-- shop sign -->
+            <rect x="320" y="40" width="220" height="40" fill="none" stroke="#1a1a17" stroke-width="1.5"/>
+            <text x="430" y="66" text-anchor="middle" font-family="Newsreader" font-size="20" font-style="italic" fill="#1a1a17">Specialty Outdoor</text>
+          </svg>
+        </div>
+        <div class="num"><span>№ 06</span><span>Local Shop</span></div>
+        <div class="caption"><strong>Floor visit.</strong>Where the brand gets translated to a customer in real life.</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section reveal" id="education">
+  <div class="container">
+    <div class="section-head">
+      <div class="num">§ 06 — Schooling</div>
+      <h2>Where it <em>began.</em></h2>
+    </div>
+    <div class="edu">
+      <div class="label" style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);">Formal training.</div>
+      <div class="edu-card">
+        <div class="school">Utah State <em>University</em></div>
+        <div class="meta">Logan, UT<br/>USU · Aggies</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-pull">
+      Open to the right <em>conversation</em> — about brands worth building, products worth selling, and territories worth exploring.
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-col">
+        <h4>Direct</h4>
+        <a href="mailto:hello@example.com">hello@example.com</a>
+        <a href="#">+1 (831) ___ — ____</a>
+      </div>
+      <div class="contact-col">
+        <h4>Elsewhere</h4>
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+      </div>
+      <div class="contact-col">
+        <h4>Located</h4>
+        <p>Santa Cruz, California</p>
+        <p>Pacific Standard Time</p>
+      </div>
+      <div class="contact-col">
+        <h4>Best For</h4>
+        <p>U.S. wholesale strategy, brand stewardship, and outdoor specialty growth.</p>
+      </div>
+    </div>
+
+    <div class="colophon">
+      <div>© MMXXVI · Brandon Carlile</div>
+      <div>Set in Newsreader &amp; Inter Tight</div>
+      <div>Pacific Coast · 36.97° N</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // simple reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // hamburger menu toggle
+  const toggle = document.querySelector('.menu-toggle');
+  const overlay = document.getElementById('menuOverlay');
+  const body = document.body;
+
+  function setMenu(open) {
+    body.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    overlay.setAttribute('aria-hidden', open ? 'false' : 'true');
+    body.style.overflow = open ? 'hidden' : '';
+  }
+
+  toggle.addEventListener('click', () => {
+    setMenu(!body.classList.contains('menu-open'));
+  });
+
+  // close when a menu link is clicked
+  document.querySelectorAll('[data-menu-link]').forEach(link => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  // close on Esc
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false);
+  });
+</script>
+
+</body>
+</html>
